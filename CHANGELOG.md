@@ -6,6 +6,27 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 O versionamento segue [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 ---
+v18.0.0 — Mensagem para o fiscal, data copiável e botão Compra no Asana
+
+Adicionado:
+- Botão "📨 Fiscal" no modo Normal/PDC/Tributário e no modo Asana
+  copia mensagem pronta no formato:
+    Regularizar itens
+    NF {numero} {distribuidor}
+    Entrada de mercadoria
+
+    Cod.
+    {cProd} {xProd}
+    ...
+  Toast customizado (não trunca texto multilinha)
+- Data de vencimento dos boletos agora copiável com 1 clique:
+  * Modo Asana (data + número + valor)
+  * Modo Boletos (data + número + valor)
+  * Modo Normal (linha "Vence DD/MM/YYYY" nas duplicatas)
+- Botão "📋 Compra" no modo Asana (entre Distribuidor e Ambos)
+  copia "Compra - NF {numero} - {distribuidor}"
+
+---
 v17.0.0 — Correções do modo Asana e botões globais
 
 Corrigido:
