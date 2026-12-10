@@ -103,14 +103,6 @@ Foco: conferência fiscal.
 
 Ver [`CHANGELOG.md`](CHANGELOG.md) para o histórico completo.
 
-### Versões recentes
-
-- **v14.0.0** (22/11/2026) — Modos por NF-e, rodapé simplificado (Acréscimos/Descontos), FCI toggle, destaque de linha inteira
-- **v13.0.0** (18/11/2026) — Correção de bugs (numeração, marcação), reorganização de colunas, modo PDC com CNPJ em destaque, FCI no Normal, sem quebra de linha
-- **v12.0.0** (17/11/2026) — Cards compactos, tema responsivo, marcar como cadastrado, modo tributário, pesquisa de imagem
-- **v11.0.0** (15/11/2026) — Ficha do emitente, consulta por chave, download XML/PDF, campos copiáveis
-- **v10.0.0** (14/11/2026) — Disclaimers legais (banner bloqueante, modal de termos, rodapé)
-
 ---
 
 ## ⚖️ Termos legais
