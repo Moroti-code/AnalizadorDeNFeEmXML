@@ -6,6 +6,33 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 O versionamento segue [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 ---
+v19.0.0 — Menu de visões, fiscal detalhado, ANP e upload flutuante
+
+Adicionado:
+- Menu de navegação (🏠 Normal / 📅 Boletos / 📋 Asana) no header
+  * Boletos: grid compacto de cards, só informações de boletos
+  * Asana: grid de cards em formato Asana
+  * Novas NFs carregadas entram automaticamente na visão ativa
+- Botão flutuante (+) no canto inferior direito para upload
+  * Sempre visível, sem precisar rolar ao topo
+- Coluna ANP no modo Normal (detecta <ANP>, <cProdANP> e obsCont)
+
+Corrigido:
+- Modo tributário agora mostra valores reais (BC + ICMS + IPI + PIS + COFINS)
+  * Antes: só CST + alíquota (ex: "00 18.00%")
+  * Agora: CST + alíquota + BC + Valor calculado
+  * Explica diferença entre produtos com mesmo CST: base de cálculo diferente
+- Parser extrai vBC, vICMS, vIPI, vBCPIS, vPIS, vBCCOFINS, vCOFINS,
+  vBCST, vICMSST e alqICMSST
+
+Interno:
+- pageView (global) sobrescreve nfe.mode quando não for 'normal'
+- Células fiscais multi-linha com classes .tax-line, .tax-line-muted,
+  .tax-line-strong, .tax-line-st
+- Grid CSS para page-boletos e page-asana
+
+---
+
 v18.0.0 — Mensagem para o fiscal, data copiável e botão Compra no Asana
 
 Adicionado:
@@ -27,6 +54,7 @@ Adicionado:
   copia "Compra - NF {numero} - {distribuidor}"
 
 ---
+
 v17.0.0 — Correções do modo Asana e botões globais
 
 Corrigido:
