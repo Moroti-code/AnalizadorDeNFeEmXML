@@ -6,6 +6,23 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 O versionamento segue [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 ---
+v19.1.0 — Correção do overflow dos boletos nas visões Boletos/Asana
+
+Corrigido:
+- Valor dos boletos sendo cortado nas visões page-boletos e page-asana
+  (boleto-line 4 colunas = 424px mínimo > card de 340-380px)
+
+Layout:
+- Boleto-line nos page views adota grid 2x2 (número|vencimento / dias|valor)
+- min-width: 0 + overflow-wrap nos itens para evitar estouro horizontal
+- Valor alinhado à direita na célula
+
+Interno:
+- 3 regras CSS em body.page-boletos e body.page-asana
+- Sem alteração no JS ou HTML estrutural
+
+---
+
 v19.0.0 — Menu de visões, fiscal detalhado, ANP e upload flutuante
 
 Adicionado:
