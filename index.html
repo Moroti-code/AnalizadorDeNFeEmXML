@@ -15,9 +15,16 @@ header.top-header{display:flex;justify-content:space-between;align-items:center;
 .brand-icon{width:40px;height:40px;background:var(--primary);color:#fff;border-radius:10px;display:grid;place-items:center;font-size:20px;box-shadow:var(--shadow-md)}
 h1{font-size:22px;font-weight:700}
 .subtitle{font-size:13px;color:var(--text-muted);margin-top:2px}
-.header-actions{display:flex;gap:8px;align-items:center}
+.header-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .btn-ghost{background:none;border:1px solid var(--border);padding:8px 12px;border-radius:10px;cursor:pointer;color:var(--text);font-size:13px;font-family:inherit;font-weight:500;transition:all .15s}
 .btn-ghost:hover{border-color:var(--border-strong);background:var(--bg-muted)}
+.page-nav{display:flex;gap:4px;background:var(--bg-elevated);border:1px solid var(--border);border-radius:10px;padding:3px;box-shadow:var(--shadow-sm)}
+.page-btn{display:inline-flex;align-items:center;gap:5px;padding:7px 12px;border:none;background:transparent;color:var(--text-muted);border-radius:7px;cursor:pointer;font-size:13px;font-weight:600;font-family:inherit;transition:all .15s;white-space:nowrap}
+.page-btn:hover{background:var(--primary-soft);color:var(--primary)}
+.page-btn.active{background:var(--primary);color:#fff}
+.page-btn.active:hover{background:var(--primary-hover);color:#fff}
+.page-btn.back{color:var(--text);background:var(--bg-muted)}
+.page-btn.back:hover{background:var(--border);color:var(--text)}
 .theme-toggle{width:40px;height:40px;border:1px solid var(--border);background:var(--bg-elevated);color:var(--text);border-radius:10px;cursor:pointer;font-size:18px;box-shadow:var(--shadow-sm);transition:all .15s;font-family:inherit}
 .theme-toggle:hover{border-color:var(--border-strong);transform:translateY(-1px);box-shadow:var(--shadow-md)}
 .copy-clickable{cursor:pointer;padding:1px 4px;border-radius:4px;transition:background .15s,color .15s;display:inline-block;max-width:100%}
@@ -34,8 +41,6 @@ h1{font-size:22px;font-weight:700}
 .btn-primary:hover{background:var(--primary-hover);border-color:var(--primary-hover)}
 .btn-danger{color:var(--danger);border-color:var(--danger)}
 .btn-danger:hover{background:var(--danger-soft)}
-.btn-accent{background:var(--success-soft);color:var(--success);border-color:transparent}
-.btn-accent:hover{background:var(--success);color:#fff;border-color:var(--success)}
 .nfe-toggle{display:inline-flex;align-items:center;gap:4px;padding:5px 10px;border:1px solid var(--border);background:var(--bg-elevated);color:var(--text-muted);border-radius:6px;cursor:pointer;font-size:11px;font-weight:500;font-family:inherit;transition:all .15s;white-space:nowrap}
 .nfe-toggle:hover{border-color:var(--primary);color:var(--primary);background:var(--primary-soft)}
 .nfe-toggle.active{background:var(--primary-soft);color:var(--primary);border-color:var(--primary);font-weight:600}
@@ -160,7 +165,13 @@ tr.marked-cadastrado.last-row-copied{opacity:.65}
 .row-action:hover{background:var(--primary-soft);color:var(--primary);border-color:var(--primary)}
 .row-action.last-copied{background:var(--last-copied-bg);border-color:var(--last-copied-border);color:var(--text)}
 .row-checkbox{width:16px;height:16px;cursor:pointer;accent-color:var(--success);margin:0}
-.tax-cell{font-size:11px;font-family:'JetBrains Mono',Consolas,monospace;color:var(--text-muted)}
+/* v19: célula fiscal multi-linha */
+td.tax-cell{font-size:11px;font-family:'JetBrains Mono',Consolas,monospace;color:var(--text-muted);white-space:normal;vertical-align:top;padding:6px 8px}
+td.tax-cell-fiscal{min-width:90px}
+.tax-line{line-height:1.4;white-space:nowrap}
+.tax-line-strong{color:var(--primary);font-weight:700;font-size:12px}
+.tax-line-muted{color:var(--text-subtle);font-size:10px}
+.tax-line-st{color:var(--warning);font-weight:600}
 .nfe-footer{padding:14px 20px;background:var(--bg-muted);border-top:1px solid var(--border);display:flex;flex-direction:column;align-items:flex-end;gap:5px}
 .summary-row{display:flex;justify-content:space-between;gap:24px;width:100%;max-width:360px;font-size:13px;align-items:baseline}
 .summary-row .label{color:var(--text-muted);font-weight:500}
@@ -182,6 +193,13 @@ tr.marked-cadastrado.last-row-copied{opacity:.65}
 .upload-zone strong{font-size:14px;display:block;margin-bottom:3px}
 .upload-zone small{color:var(--text-muted);font-size:12px}
 .upload-zone input{display:none}
+/* FAB */
+.fab{position:fixed;bottom:24px;right:24px;width:56px;height:56px;border-radius:50%;background:var(--primary);color:#fff;border:none;font-size:24px;cursor:pointer;box-shadow:0 4px 12px rgba(37,99,235,.4);display:flex;align-items:center;justify-content:center;z-index:9998;transition:all .2s;font-family:inherit;font-weight:700}
+.fab:hover{background:var(--primary-hover);transform:translateY(-2px);box-shadow:0 6px 18px rgba(37,99,235,.55)}
+.fab:active{transform:translateY(0)}
+.fab input{display:none}
+@media print{.fab{display:none!important}}
+/* ASANA */
 .asana-body{padding:20px;display:flex;flex-direction:column;gap:18px}
 .asana-section{display:flex;flex-direction:column;gap:8px}
 .asana-section-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
@@ -230,11 +248,20 @@ body.use-cards td.item-num{order:1;background:var(--primary-soft);color:var(--pr
 body.use-cards td.description{order:5;flex:1 1 100%;font-size:13px;line-height:1.35;margin-top:2px}
 body.use-cards td.col-actions{order:99;margin-left:auto;flex:0 0 auto}
 body.use-cards .row-actions{gap:4px}
+/* v19: page views em grid */
+body.page-boletos #results{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px;align-items:start}
+body.page-boletos .nfe-card{margin-bottom:0}
+body.page-boletos .nfe-card .nfe-body{padding:0}
+body.page-boletos .nfe-card .boletos-list{padding:14px 16px}
+body.page-boletos .nfe-card .products-section{padding:0}
+body.page-asana #results{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:16px;align-items:start}
+body.page-asana .nfe-card{margin-bottom:0}
+@media (max-width:900px){body.page-boletos #results,body.page-asana #results{grid-template-columns:1fr}}
 @media (min-width:1600px){.container{max-width:1720px}th,td{padding:10px 14px}}
 @media (min-width:2000px){.container{max-width:1900px}body{font-size:15px}}
 @media (max-width:700px){.boleto-line{grid-template-columns:1fr 1fr;gap:6px;padding:10px}.boleto-val{grid-column:1/-1;text-align:left}.boleto-days{grid-column:1/-1}.asana-body{padding:14px;gap:14px}}
-@media (max-width:640px){body{padding:10px}.upload-zone{padding:24px 12px}h1{font-size:17px}.nfe-num{font-size:14px}.btn{padding:7px 10px;font-size:12px}.summary-row{max-width:none;gap:12px}.nfe-footer{align-items:stretch}.status-banner{padding:10px 12px}.emitente-card{margin:10px 12px}details.section-collapse{margin:10px 12px}.products-section{padding:10px 12px}.nfe-header{padding:12px}.nfe-toolbar{gap:4px}.nfe-toggle{padding:4px 8px;font-size:10px}}
-@media print{body{background:#fff;color:#000;padding:0;font-size:10px}.no-print,.theme-toggle,.btn-ghost,.modal-overlay,.mode-group{display:none!important}.nfe-card{box-shadow:none;border:1px solid #ccc;page-break-inside:avoid;margin-bottom:10px;border-radius:0}.nfe-card.minimized .nfe-body{display:block!important}.nfe-card.minimized .nfe-header{border-bottom:1px solid #ccc}details.section-collapse .collapse-body{display:block!important}details.section-collapse{border:1px solid #ccc}.emitente-body.collapsed{display:grid!important}.chevron{display:none!important}.btn-copy-ficha,.nfe-icon-btn,.row-action,.nfe-toggle,.asana-copy-btn,.asana-sep-btn{display:none!important}body.use-cards tbody tr{background:#fff!important;border:none;border-radius:0;padding:0}body.use-cards table{display:table;min-width:0;width:100%}body.use-cards thead{display:table-header-group}body.use-cards tbody{display:table-row-group}body.use-cards tr{display:table-row;box-shadow:none}body.use-cards td,body.use-cards th{display:table-cell;padding:3px 5px;border-bottom:1px solid #ddd;white-space:nowrap}body.use-cards td.description{white-space:normal}.ocst-orig,.pill,.count-badge,.regime-badge,.status-banner,.pdc-cnpj,.last-row-copied,.boleto-line{-webkit-print-color-adjust:exact;print-color-adjust:exact}.summary-row{max-width:300px;font-size:10px;gap:16px}.summary-row.total .value{font-size:13px}tr.marked-cadastrado{opacity:.5}}
+@media (max-width:640px){body{padding:10px}.upload-zone{padding:24px 12px}h1{font-size:17px}.nfe-num{font-size:14px}.btn{padding:7px 10px;font-size:12px}.summary-row{max-width:none;gap:12px}.nfe-footer{align-items:stretch}.status-banner{padding:10px 12px}.emitente-card{margin:10px 12px}details.section-collapse{margin:10px 12px}.products-section{padding:10px 12px}.nfe-header{padding:12px}.nfe-toolbar{gap:4px}.nfe-toggle{padding:4px 8px;font-size:10px}.fab{bottom:16px;right:16px;width:48px;height:48px;font-size:20px}}
+@media print{body{background:#fff;color:#000;padding:0;font-size:10px}.no-print,.theme-toggle,.btn-ghost,.modal-overlay,.mode-group,.fab,.page-nav,.toolbar,.upload-zone{display:none!important}.nfe-card{box-shadow:none;border:1px solid #ccc;page-break-inside:avoid;margin-bottom:10px;border-radius:0}.nfe-card.minimized .nfe-body{display:block!important}.nfe-card.minimized .nfe-header{border-bottom:1px solid #ccc}details.section-collapse .collapse-body{display:block!important}details.section-collapse{border:1px solid #ccc}.emitente-body.collapsed{display:grid!important}.chevron{display:none!important}.btn-copy-ficha,.nfe-icon-btn,.row-action,.nfe-toggle,.asana-copy-btn,.asana-sep-btn{display:none!important}body.use-cards tbody tr{background:#fff!important;border:none;border-radius:0;padding:0}body.use-cards table{display:table;min-width:0;width:100%}body.use-cards thead{display:table-header-group}body.use-cards tbody{display:table-row-group}body.use-cards tr{display:table-row;box-shadow:none}body.use-cards td,body.use-cards th{display:table-cell;padding:3px 5px;border-bottom:1px solid #ddd;white-space:nowrap}body.use-cards td.description{white-space:normal}.ocst-orig,.pill,.count-badge,.regime-badge,.status-banner,.pdc-cnpj,.last-row-copied,.boleto-line{-webkit-print-color-adjust:exact;print-color-adjust:exact}.summary-row{max-width:300px;font-size:10px;gap:16px}.summary-row.total .value{font-size:13px}tr.marked-cadastrado{opacity:.5}body.page-boletos #results,body.page-asana #results{display:block}}
 .legal-banner{background:linear-gradient(135deg,var(--warning-soft) 0%,var(--bg-elevated) 100%);border:2px solid var(--warning);border-left:6px solid var(--warning);border-radius:12px;padding:22px 24px;margin-bottom:20px;box-shadow:var(--shadow-md)}
 .legal-banner h2{font-size:17px;color:var(--warning);margin-bottom:12px;display:flex;align-items:center;gap:8px}
 .legal-banner p{font-size:13px;margin-bottom:10px;line-height:1.6}
@@ -291,6 +318,11 @@ body.use-cards .row-actions{gap:4px}
     <div><h1>Analisador de NF-e</h1><div class="subtitle">Extrator de dados para cadastro de produtos e fornecedores</div></div>
   </div>
   <div class="header-actions no-print">
+    <div class="page-nav" id="pageNav">
+      <button class="page-btn" id="pageNormalBtn" title="Visão padrão (cards individuais)">🏠 Normal</button>
+      <button class="page-btn" id="pageBoletosBtn" title="Ver somente boletos">📅 Boletos</button>
+      <button class="page-btn" id="pageAsanaBtn" title="Ver somente Asana">📋 Asana</button>
+    </div>
     <button class="btn-ghost" id="settingsBtn" title="Configurações">⚙️</button>
     <button class="btn-ghost" id="sobreBtn" title="Termos">⚖️</button>
     <button class="theme-toggle" id="themeToggle" title="Tema">🌙</button>
@@ -321,8 +353,6 @@ body.use-cards .row-actions{gap:4px}
   <div class="toolbar no-print" id="toolbar" style="display:none">
     <button class="btn btn-primary" id="copyAllBtn">📋 Copiar tabela</button>
     <button class="btn" id="separatorToggle" title="Alternar separador decimal global">🔢 2540,00</button>
-    <button class="btn btn-accent" id="globalBoletosBtn" title="Aplicar modo Boletos em todas as NF-e">📅 Boletos (todas)</button>
-    <button class="btn btn-accent" id="globalAsanaBtn" title="Aplicar modo Asana em todas as NF-e">📋 Asana (todas)</button>
     <button class="btn" id="unmarkAllGlobalBtn">☐ Desmarcar todos (global)</button>
     <span class="spacer"></span>
     <button class="btn btn-danger" id="clearBtn">🗑 Limpar tudo</button>
@@ -334,10 +364,17 @@ body.use-cards .row-actions{gap:4px}
 <footer class="legal-footer">
   <p><strong>© 2026 Denis Moroti de Souza Campos (denis.campos).</strong> Software desenvolvido de forma independente, fora do horário de trabalho e em equipamento pessoal. Uso por <strong>licença</strong>, não cessão. Uso em outras empresas do grupo depende de autorização prévia e por escrito do autor.</p>
   <p>Ferramenta fornecida <strong>"no estado em que se encontra"</strong>, sem garantia de qualquer espécie. O uso é por conta e risco do usuário. Dados extraídos não substituem conferência fiscal.</p>
-  <p><a href="#" onclick="window.openLegalModal('author');return false;">Autor</a> · <a href="#" onclick="window.openLegalModal('resp');return false;">Responsabilidade</a> · <a href="#" onclick="window.openLegalModal('ia');return false;">IA</a> · <a href="#" onclick="window.openLegalModal('data');return false;">Dados</a> · <a href="#" onclick="window.openLegalModal('license');return false;">Licença</a> <span class="version-tag" id="versionTag">v18.0.0</span></p>
+  <p><a href="#" onclick="window.openLegalModal('author');return false;">Autor</a> · <a href="#" onclick="window.openLegalModal('resp');return false;">Responsabilidade</a> · <a href="#" onclick="window.openLegalModal('ia');return false;">IA</a> · <a href="#" onclick="window.openLegalModal('data');return false;">Dados</a> · <a href="#" onclick="window.openLegalModal('license');return false;">Licença</a> <span class="version-tag" id="versionTag">v19.0.0</span></p>
 </footer>
 </div>
 
+<!-- FAB -->
+<button class="fab no-print" id="fabUpload" title="Carregar XML">
+  <input type="file" id="fabFileInput" accept=".xml,application/xml,text/xml" multiple>
+  +
+</button>
+
+<!-- Modais legais/config/settings omitidos para brevidade — ver v18 -->
 <div class="modal-overlay" id="legalModal">
   <div class="modal-content">
     <div class="modal-header"><h2>Informações Legais e Termos</h2><button class="modal-close" id="modalCloseBtn">&times;</button></div>
@@ -362,63 +399,13 @@ body.use-cards .row-actions{gap:4px}
   <div class="modal-content" style="max-width:520px">
     <div class="modal-header"><h2>⚙️ Configurações</h2><button class="modal-close" id="settingsCloseBtn">&times;</button></div>
     <div class="modal-body">
-      <div class="settings-group">
-        <h3>💰 Separador decimal (modo padrão)</h3>
-        <div class="radio-group">
-          <label><input type="radio" name="separator" value="comma"> Vírgula (2540,00) — padrão</label>
-          <label><input type="radio" name="separator" value="period"> Ponto (2540.00)</label>
-        </div>
-        <p class="settings-hint">Aplica a Normal, PDC e Tributário. Asana tem separador próprio.</p>
-      </div>
-      <div class="settings-group">
-        <h3>📋 Separador decimal (modo Asana)</h3>
-        <div class="radio-group">
-          <label><input type="radio" name="separatorAsana" value="period"> Ponto (2540.00) — padrão Asana</label>
-          <label><input type="radio" name="separatorAsana" value="comma"> Vírgula (2540,00)</label>
-        </div>
-        <p class="settings-hint">Também alternável pelo botão dentro do card Asana.</p>
-      </div>
-      <div class="settings-group">
-        <h3>🔍 Site de pesquisa de imagem</h3>
-        <select id="searchSiteSelect">
-          <option value="googleimages">Google Images</option>
-          <option value="google">Google</option>
-          <option value="bingimages">Bing Images</option>
-          <option value="mercadolivre">Mercado Livre</option>
-          <option value="custom">Personalizado</option>
-        </select>
-        <input type="text" id="customSearchUrl" placeholder="https://exemplo.com/?q={query}" style="display:none;margin-top:6px">
-        <p class="settings-hint">Use <code>{query}</code> onde o termo deve entrar.</p>
-      </div>
-      <div class="settings-group">
-        <h3>📱 Modo de visualização</h3>
-        <div class="radio-group">
-          <label><input type="radio" name="viewMode" value="auto"> Automático</label>
-          <label><input type="radio" name="viewMode" value="desktop"> Monitor (tabela)</label>
-          <label><input type="radio" name="viewMode" value="mobile"> Celular (cards)</label>
-        </div>
-      </div>
-      <div class="settings-group">
-        <h3>📄 Bloco info (chave/destinatário)</h3>
-        <div class="radio-group">
-          <label><input type="radio" name="infoDefault" value="collapsed"> Recolhido (padrão)</label>
-          <label><input type="radio" name="infoDefault" value="expanded"> Expandido</label>
-        </div>
-      </div>
-      <div class="settings-group">
-        <h3>💳 Bloco pagamento</h3>
-        <div class="radio-group">
-          <label><input type="radio" name="paymentDefault" value="collapsed"> Recolhido (padrão)</label>
-          <label><input type="radio" name="paymentDefault" value="expanded"> Expandido</label>
-        </div>
-      </div>
-      <div class="settings-group">
-        <h3>🏢 Bloco emitente</h3>
-        <div class="radio-group">
-          <label><input type="radio" name="emitenteDefault" value="collapsed"> Recolhido (padrão)</label>
-          <label><input type="radio" name="emitenteDefault" value="expanded"> Expandido</label>
-        </div>
-      </div>
+      <div class="settings-group"><h3>💰 Separador decimal (modo padrão)</h3><div class="radio-group"><label><input type="radio" name="separator" value="comma"> Vírgula (2540,00) — padrão</label><label><input type="radio" name="separator" value="period"> Ponto (2540.00)</label></div><p class="settings-hint">Aplica a Normal, PDC e Tributário. Asana tem separador próprio.</p></div>
+      <div class="settings-group"><h3>📋 Separador decimal (modo Asana)</h3><div class="radio-group"><label><input type="radio" name="separatorAsana" value="period"> Ponto (2540.00) — padrão Asana</label><label><input type="radio" name="separatorAsana" value="comma"> Vírgula (2540,00)</label></div><p class="settings-hint">Também alternável pelo botão dentro do card Asana.</p></div>
+      <div class="settings-group"><h3>🔍 Site de pesquisa de imagem</h3><select id="searchSiteSelect"><option value="googleimages">Google Images</option><option value="google">Google</option><option value="bingimages">Bing Images</option><option value="mercadolivre">Mercado Livre</option><option value="custom">Personalizado</option></select><input type="text" id="customSearchUrl" placeholder="https://exemplo.com/?q={query}" style="display:none;margin-top:6px"><p class="settings-hint">Use <code>{query}</code> onde o termo deve entrar.</p></div>
+      <div class="settings-group"><h3>📱 Modo de visualização</h3><div class="radio-group"><label><input type="radio" name="viewMode" value="auto"> Automático</label><label><input type="radio" name="viewMode" value="desktop"> Monitor (tabela)</label><label><input type="radio" name="viewMode" value="mobile"> Celular (cards)</label></div></div>
+      <div class="settings-group"><h3>📄 Bloco info (chave/destinatário)</h3><div class="radio-group"><label><input type="radio" name="infoDefault" value="collapsed"> Recolhido (padrão)</label><label><input type="radio" name="infoDefault" value="expanded"> Expandido</label></div></div>
+      <div class="settings-group"><h3>💳 Bloco pagamento</h3><div class="radio-group"><label><input type="radio" name="paymentDefault" value="collapsed"> Recolhido (padrão)</label><label><input type="radio" name="paymentDefault" value="expanded"> Expandido</label></div></div>
+      <div class="settings-group"><h3>🏢 Bloco emitente</h3><div class="radio-group"><label><input type="radio" name="emitenteDefault" value="collapsed"> Recolhido (padrão)</label><label><input type="radio" name="emitenteDefault" value="expanded"> Expandido</label></div></div>
     </div>
   </div>
 </div>
@@ -428,7 +415,7 @@ body.use-cards .row-actions{gap:4px}
 <script>
 (function(){
 'use strict';
-const APP_VERSION='18.0.0';
+const APP_VERSION='19.0.0';
 const LEGAL_VERSION='2026-11-14-v1';
 const K={theme:'nfe-analyzer-theme',legal:'nfe-analyzer-legal-accept',view:'nfe-analyzer-view-mode',search:'nfe-analyzer-search-site',searchUrl:'nfe-analyzer-search-url',emitente:'nfe-analyzer-emitente-default',separator:'nfe-analyzer-separator',separatorAsana:'nfe-analyzer-separator-asana',infoDefault:'nfe-analyzer-info-default',paymentDefault:'nfe-analyzer-payment-default'};
 function getPref(k,d){try{const v=localStorage.getItem(k);return v===null?d:v;}catch(e){return d;}}
@@ -453,13 +440,7 @@ function fmtNCM(v){const d=String(v||'').replace(/\D/g,'');if(d.length!==8)retur
 function fmtCEST(v){const d=String(v||'').replace(/\D/g,'');if(d.length!==7)return v||'';return`${d.slice(0,2)}.${d.slice(2,5)}.${d.slice(5,7)}`;}
 function esc(s){if(s==null)return'';return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function normWs(s){return String(s||'').replace(/\s+/g,' ').trim();}
-function safeCopyLine(s){
-  return String(s||'')
-    .replace(/\\[nrt]/g,' ')
-    .replace(/[\r\n\t\f\v]+/g,' ')
-    .replace(/\s+/g,' ')
-    .trim();
-}
+function safeCopyLine(s){return String(s||'').replace(/\\[nrt]/g,' ').replace(/[\r\n\t\f\v]+/g,' ').replace(/\s+/g,' ').trim();}
 function stripZeros(v){if(v==null||v==='')return v;const s=String(v).trim();if(/^\d+$/.test(s)){const r=s.replace(/^0+/,'');return r||'0';}return s;}
 function cleanEAN(v){if(!v)return'';const s=String(v).trim();if(!s)return'';const u=s.toUpperCase().replace(/\./g,'').trim();if(u==='SEM GTIN'||u==='SEMGTIN'||u==='0')return'';return s;}
 function csvSafe(v){if(v==null)return'';const s=String(v);if(!s)return s;if(/^-?\d+(,\d+)?$/.test(s)||/^-?\d+\.\d+$/.test(s))return s;const f=s.replace(/^[\s\x00-\x1f]+/,'');if(/^[=+\-@\t\r]/.test(f))return"'"+s;return s;}
@@ -484,11 +465,7 @@ function getDueDateInfo(venc){
   else if(days <= 15) level = 'attention';
   return { dateStr: ymd, due, days, level };
 }
-function dueDaysText(days){
-  if(days < 0) return `vencido há ${Math.abs(days)} dia${Math.abs(days)>1?'s':''}`;
-  if(days === 0) return 'vence hoje';
-  return `vence em ${days} dia${days>1?'s':''}`;
-}
+function dueDaysText(days){if(days<0)return`vencido há ${Math.abs(days)} dia${Math.abs(days)>1?'s':''}`;if(days===0)return'vence hoje';return`vence em ${days} dia${days>1?'s':''}`;}
 function getDueDatePill(nfe){
   if(!nfe.duplicatas || !nfe.duplicatas.length) return '';
   let earliest = null;
@@ -505,10 +482,7 @@ function getDueDatePill(nfe){
 }
 
 let lastCopied=null;
-function clearHighlights(){
-  document.querySelectorAll('.last-copied').forEach(e=>e.classList.remove('last-copied'));
-  document.querySelectorAll('tr.last-row-copied').forEach(r=>r.classList.remove('last-row-copied'));
-}
+function clearHighlights(){document.querySelectorAll('.last-copied').forEach(e=>e.classList.remove('last-copied'));document.querySelectorAll('tr.last-row-copied').forEach(r=>r.classList.remove('last-row-copied'));}
 function trackCopied(el){
   clearHighlights();
   el.classList.add('last-copied');el.classList.add('just-copied');
@@ -527,13 +501,8 @@ function reapplyHighlight(){
   if(!lastCopied||!lastCopied.field)return;
   const{chave,idx,field}=lastCopied;
   let el=null;
-  if(idx){
-    const tr=document.querySelector(`tr[data-chave="${chave}"][data-idx="${idx}"]`);
-    if(tr){tr.classList.add('last-row-copied');el=tr.querySelector(`[data-field="${field}"]`);}
-  } else {
-    const card=document.querySelector(`.nfe-card[data-chave="${chave}"]`);
-    if(card)el=card.querySelector(`[data-field="${field}"]`);
-  }
+  if(idx){const tr=document.querySelector(`tr[data-chave="${chave}"][data-idx="${idx}"]`);if(tr){tr.classList.add('last-row-copied');el=tr.querySelector(`[data-field="${field}"]`);}}
+  else{const card=document.querySelector(`.nfe-card[data-chave="${chave}"]`);if(card)el=card.querySelector(`[data-field="${field}"]`);}
   if(el)el.classList.add('last-copied');
 }
 
@@ -641,8 +610,8 @@ function parseNFe(xml){
     const d=dets[i];const prod=d.getElementsByTagNameNS('*','prod')[0];if(!prod)continue;
     const imp=d.getElementsByTagNameNS('*','imposto')[0];
     const icmsG=imp?imp.getElementsByTagNameNS('*','ICMS')[0]:null;
-    let orig='',cst='',csosn='',alqICMS='';
-    if(icmsG){for(const c of icmsG.children){const t=c.localName||'';if(t.indexOf('ICMS')===0&&t.length>4){orig=g(c,'orig');cst=g(c,'CST');csosn=g(c,'CSOSN');alqICMS=g(c,'pICMS');break;}}}
+    let orig='',cst='',csosn='',alqICMS='',vBC='',vICMS='',vBCST='',vICMSST='',alqICMSST='';
+    if(icmsG){for(const c of icmsG.children){const t=c.localName||'';if(t.indexOf('ICMS')===0&&t.length>4){orig=g(c,'orig');cst=g(c,'CST');csosn=g(c,'CSOSN');alqICMS=g(c,'pICMS');vBC=g(c,'vBC');vICMS=g(c,'vICMS');vBCST=g(c,'vBCST');vICMSST=g(c,'vICMSST');alqICMSST=g(c,'pICMSST');break;}}}
     const ipiG=imp?imp.getElementsByTagNameNS('*','IPI')[0]:null;
     const ipiC=ipiG?childByPrefix(ipiG,'IPI'):null;
     const pisG=imp?imp.getElementsByTagNameNS('*','PIS')[0]:null;
@@ -653,18 +622,30 @@ function parseNFe(xml){
     const cProdRaw=safeCopyLine(g(prod,'cProd'));const cProd=stripZeros(cProdRaw);
     const cEAN=cleanEAN(g(prod,'cEAN'))||cleanEAN(g(prod,'cEANTrib'));
     const cEANSame=!!(cEAN&&cProdRaw&&String(cEAN).trim()===String(cProdRaw).trim());
+    // v19: ANP
+    let anp=safeCopyLine(g(prod,'ANP'))||safeCopyLine(g(prod,'cProdANP'))||'';
+    if(!anp&&infAdic){
+      const obs=infAdic.getElementsByTagNameNS('*','obsCont');
+      for(let j=0;j<obs.length;j++){
+        const campo=(g(obs[j],'xCampo')||'').toLowerCase().replace(/\s+/g,'');
+        if(campo==='anp'||campo==='codigoanp'||campo==='códigoanp'||campo==='codanp'){
+          const v=safeCopyLine(g(obs[j],'xTexto'));
+          if(v){anp=v;break;}
+        }
+      }
+    }
     nfe.produtos.push({
       _idx:i+1,
       cProd,cProdRaw,xProd:normWs(g(prod,'xProd')),
       ncm:safeCopyLine(g(prod,'NCM')),cest:safeCopyLine(g(prod,'CEST')),cfop:safeCopyLine(g(prod,'CFOP')),
       uCom:safeCopyLine(g(prod,'uCom')),qCom:g(prod,'qCom'),
-      cEAN,cEANSame,xPed,fci:safeCopyLine(g(prod,'nFCI')),
+      cEAN,cEANSame,xPed,fci:safeCopyLine(g(prod,'nFCI')),anp,
       marca:(()=>{for(const t of['marca','xMarca','Marca','MARCA']){const v=g(prod,t);if(v)return safeCopyLine(v);}return'';})(),
       vUnCom:g(prod,'vUnCom'),vProd:g(prod,'vProd'),
-      orig,cst,csosn,alqICMS,
-      ipiCST:ipiC?g(ipiC,'CST'):'',ipiAlq:ipiC?g(ipiC,'pIPI'):'',
-      pisCST:pisC?g(pisC,'CST'):'',pisAlq:pisC?g(pisC,'pPIS'):'',
-      cofCST:cofC?g(cofC,'CST'):'',cofAlq:cofC?g(cofC,'pCOFINS'):''
+      orig,cst,csosn,alqICMS,vBC,vICMS,vBCST,vICMSST,alqICMSST,
+      ipiCST:ipiC?g(ipiC,'CST'):'',ipiAlq:ipiC?g(ipiC,'pIPI'):'',ipiVal:ipiC?g(ipiC,'vIPI'):'',ipiBC:ipiC?g(ipiC,'vBC'):'',
+      pisCST:pisC?g(pisC,'CST'):'',pisAlq:pisC?g(pisC,'pPIS'):'',pisVal:pisC?g(pisC,'vPIS'):'',pisBC:pisC?g(pisC,'vBC'):'',
+      cofCST:cofC?g(cofC,'CST'):'',cofAlq:cofC?g(cofC,'pCOFINS'):'',cofVal:cofC?g(cofC,'vCOFINS'):'',cofBC:cofC?g(cofC,'vBC'):''
     });
   }
   nfe.xPeds=Array.from(xPeds);
@@ -682,6 +663,7 @@ function getCols(nfe){
   const hasEAN=p.some(x=>x.cEAN&&!x.cEANSame);
   const hasFCI=has('fci');
   const hasMarca=has('marca')||!!nfe.marcaGlobal;
+  const hasANP=has('anp');
   const cols=['check','num','code','desc'];
   if(nfe.mode==='pdc'){
     if(has('qCom'))cols.push('qtd');
@@ -699,15 +681,16 @@ function getCols(nfe){
     if(hasFCI&&nfe.showFCI)cols.push('fci');
     if(hasEAN&&nfe.showBarcode)cols.push('ean');
     if(has('cfop'))cols.push('cfop');
-    if(has('cst')||has('csosn'))cols.push('icms');
-    if(has('ipiCST'))cols.push('ipi');
-    if(has('pisCST'))cols.push('pis');
-    if(has('cofCST'))cols.push('cofins');
+    if(has('cst')||has('csosn')||has('vICMS')||has('vBC'))cols.push('icms');
+    if(has('ipiCST')||has('ipiVal'))cols.push('ipi');
+    if(has('pisCST')||has('pisVal'))cols.push('pis');
+    if(has('cofCST')||has('cofVal'))cols.push('cofins');
   } else {
     if(has('orig')||has('cst')||has('csosn'))cols.push('ocst');
     if(has('ncm'))cols.push('ncm');
     if(has('cest'))cols.push('cest');
     if(has('uCom'))cols.push('un');
+    if(hasANP)cols.push('anp');
     if(hasMarca)cols.push('marca');
     if(hasFCI&&nfe.showFCI)cols.push('fci');
     if(hasEAN&&nfe.showBarcode)cols.push('ean');
@@ -715,7 +698,7 @@ function getCols(nfe){
   cols.push('actions');
   return cols;
 }
-const COL_LABELS={num:'#',code:'Código',desc:'Descrição',ocst:'O/CST',ncm:'NCM',cest:'CEST',un:'Un',qtd:'Qtd',vunit:'Vlr Unit',vtotal:'Vlr Total',marca:'Marca',fci:'FCI',ean:'EAN',cfop:'CFOP',icms:'ICMS',ipi:'IPI',pis:'PIS',cofins:'COFINS',actions:'Ações'};
+const COL_LABELS={num:'#',code:'Código',desc:'Descrição',ocst:'O/CST',ncm:'NCM',cest:'CEST',un:'Un',qtd:'Qtd',vunit:'Vlr Unit',vtotal:'Vlr Total',marca:'Marca',fci:'FCI',ean:'EAN',anp:'ANP',cfop:'CFOP',icms:'ICMS',ipi:'IPI',pis:'PIS',cofins:'COFINS',actions:'Ações'};
 
 function copySpan(text,label,field){
   if(text==null||text==='')return'<span style="color:var(--text-subtle);">—</span>';
@@ -839,7 +822,6 @@ function searchUrlFor(q){
 function formatNameCode(p){const xp=safeCopyLine(p.xProd);const cp=safeCopyLine(p.cProd);if(!cp)return xp;if(!xp)return cp;return`${xp} (${cp})`;}
 function formatCodesNamesLine(p){const cp=safeCopyLine(p.cProd);const xp=safeCopyLine(p.xProd);if(!cp)return xp;if(!xp)return cp;return`${cp} ${xp}`;}
 
-// v18: mensagem pronta para o setor fiscal
 function buildFiscalMessage(nfe){
   const nf=safeCopyLine(nfe.numero);
   const dist=safeCopyLine(nfe.emitente.nome||'');
@@ -862,6 +844,44 @@ function renderModeButtons(nfe){
   return`<div class="mode-group">${modes.map(m=>`<button class="mode-btn ${nfe.mode===m.key?'active':''}" data-mode="${m.key}" title="${m.label}">${m.icon}</button>`).join('')}</div>`;
 }
 
+function renderFiscalCells(p){
+  // v19: colunas fiscais detalhadas
+  let icmsH='<td class="tax-cell tax-cell-fiscal">';
+  if(p.cst||p.csosn){
+    icmsH+=`<div class="tax-line">${esc(p.cst||p.csosn)}${p.alqICMS?' · '+parseFloat(p.alqICMS).toFixed(2)+'%':''}</div>`;
+    if(p.vBC)icmsH+=`<div class="tax-line tax-line-muted">BC ${esc(fmtVal(p.vBC))}</div>`;
+    if(p.vICMS)icmsH+=`<div class="tax-line tax-line-strong">${esc(fmtValDisplay(p.vICMS))}</div>`;
+    if(p.vICMSST)icmsH+=`<div class="tax-line tax-line-st">ST ${esc(fmtValDisplay(p.vICMSST))}</div>`;
+  } else icmsH+='—';
+  icmsH+='</td>';
+
+  let ipiH='<td class="tax-cell tax-cell-fiscal">';
+  if(p.ipiCST||p.ipiVal){
+    ipiH+=`<div class="tax-line">${esc(p.ipiCST||'—')}${p.ipiAlq?' · '+parseFloat(p.ipiAlq).toFixed(2)+'%':''}</div>`;
+    if(p.ipiVal)ipiH+=`<div class="tax-line tax-line-strong">${esc(fmtValDisplay(p.ipiVal))}</div>`;
+    if(p.ipiBC)ipiH+=`<div class="tax-line tax-line-muted">BC ${esc(fmtVal(p.ipiBC))}</div>`;
+  } else ipiH+='—';
+  ipiH+='</td>';
+
+  let pisH='<td class="tax-cell tax-cell-fiscal">';
+  if(p.pisCST||p.pisVal){
+    pisH+=`<div class="tax-line">${esc(p.pisCST||'—')}${p.pisAlq?' · '+parseFloat(p.pisAlq).toFixed(2)+'%':''}</div>`;
+    if(p.pisVal)pisH+=`<div class="tax-line tax-line-strong">${esc(fmtValDisplay(p.pisVal))}</div>`;
+    if(p.pisBC)pisH+=`<div class="tax-line tax-line-muted">BC ${esc(fmtVal(p.pisBC))}</div>`;
+  } else pisH+='—';
+  pisH+='</td>';
+
+  let cofH='<td class="tax-cell tax-cell-fiscal">';
+  if(p.cofCST||p.cofVal){
+    cofH+=`<div class="tax-line">${esc(p.cofCST||'—')}${p.cofAlq?' · '+parseFloat(p.cofAlq).toFixed(2)+'%':''}</div>`;
+    if(p.cofVal)cofH+=`<div class="tax-line tax-line-strong">${esc(fmtValDisplay(p.cofVal))}</div>`;
+    if(p.cofBC)cofH+=`<div class="tax-line tax-line-muted">BC ${esc(fmtVal(p.cofBC))}</div>`;
+  } else cofH+='—';
+  cofH+='</td>';
+
+  return {icms:icmsH,ipi:ipiH,pis:pisH,cofins:cofH};
+}
+
 function renderRowCells(p,nfe,cols){
   const cells={};
   cells.check=`<td class="checkbox-cell"><input type="checkbox" class="row-checkbox" data-mark="${esc(markKey(nfe.chave,p._idx))}" ${isMarked(nfe.chave,p._idx)?'checked':''}></td>`;
@@ -878,11 +898,13 @@ function renderRowCells(p,nfe,cols){
   cells.marca=`<td class="col-marca">${p.marca?copySpan(p.marca,'','marca'):(nfe.marcaGlobal?`<span style="color:var(--text-muted);font-size:10px;">(${esc(nfe.marcaGlobal)})</span>`:'—')}</td>`;
   cells.fci=`<td class="col-fci tax-cell">${p.fci?copySpan(p.fci,'','fci'):'—'}</td>`;
   cells.ean=`<td class="code col-ean">${p.cEAN?(p.cEANSame?'<span class="ean-eq" title="Igual ao código">= código</span>':copySpan(p.cEAN,'','cEAN')):'—'}</td>`;
+  cells.anp=`<td class="col-anp tax-cell">${p.anp?copySpan(p.anp,'','anp'):'—'}</td>`;
   cells.cfop=`<td class="code col-cfop tax-cell">${copySpan(p.cfop,'','cfop')}</td>`;
-  cells.icms=`<td class="tax-cell">${p.cst?esc(p.cst+(p.alqICMS?' '+parseFloat(p.alqICMS).toFixed(2)+'%':'')):(p.csosn||'—')}</td>`;
-  cells.ipi=`<td class="tax-cell">${p.ipiCST?esc(p.ipiCST+(p.ipiAlq?' '+parseFloat(p.ipiAlq).toFixed(2)+'%':'')):'—'}</td>`;
-  cells.pis=`<td class="tax-cell">${p.pisCST?esc(p.pisCST+(p.pisAlq?' '+parseFloat(p.pisAlq).toFixed(2)+'%':'')):'—'}</td>`;
-  cells.cofins=`<td class="tax-cell">${p.cofCST?esc(p.cofCST+(p.cofAlq?' '+parseFloat(p.cofAlq).toFixed(2)+'%':'')):'—'}</td>`;
+  const fc=renderFiscalCells(p);
+  cells.icms=fc.icms;
+  cells.ipi=fc.ipi;
+  cells.pis=fc.pis;
+  cells.cofins=fc.cofins;
   cells.actions=`<td class="col-actions"><div class="row-actions"><button class="row-action" data-copy="${esc(formatNameCode(p))}" data-field="namecode" title="Copiar nome + (código)">📋</button><button class="row-action" data-search="${esc(safeCopyLine((p.cProd||'')+' '+(p.xProd||'')+(p.marca?' '+p.marca:'')))}" title="Pesquisar imagem">🔍</button></div></td>`;
   return cols.map(c=>cells[c]||'').join('');
 }
@@ -1075,12 +1097,15 @@ function renderBoletosCard(nfe){
 }
 
 function renderNfeCard(nfe){
-  if(nfe.mode==='asana')return renderAsanaCard(nfe);
-  if(nfe.mode==='boletos')return renderBoletosCard(nfe);
-  return renderStandardCard(nfe);
+  const effectiveMode = pageView !== 'normal' ? pageView : nfe.mode;
+  const nfeCopy = {...nfe, mode: effectiveMode};
+  if(effectiveMode==='asana')return renderAsanaCard(nfeCopy);
+  if(effectiveMode==='boletos')return renderBoletosCard(nfeCopy);
+  return renderStandardCard(nfeCopy);
 }
 
 let nfes=[];
+let pageView='normal';
 function renderAll(){
   const results=document.getElementById('results');
   const toolbar=document.getElementById('toolbar');
@@ -1092,11 +1117,28 @@ function renderAll(){
   toolbar.style.display='flex';
   results.innerHTML='';
   nfes.forEach(n=>results.appendChild(renderNfeCard(n)));
-  reapplyHighlight();
+  reapplyRowHighlight2();
 }
+function reapplyRowHighlight2(){reapplyHighlight();}
+
+// Page view buttons
+function updatePageNav(){
+  document.getElementById('pageNormalBtn').classList.toggle('active',pageView==='normal');
+  document.getElementById('pageBoletosBtn').classList.toggle('active',pageView==='boletos');
+  document.getElementById('pageAsanaBtn').classList.toggle('active',pageView==='asana');
+  document.body.classList.toggle('page-boletos',pageView==='boletos');
+  document.body.classList.toggle('page-asana',pageView==='asana');
+}
+function setPageView(view){
+  pageView=view;
+  updatePageNav();
+  renderAll();
+}
+document.getElementById('pageNormalBtn').addEventListener('click',()=>setPageView('normal'));
+document.getElementById('pageBoletosBtn').addEventListener('click',()=>setPageView('boletos'));
+document.getElementById('pageAsanaBtn').addEventListener('click',()=>setPageView('asana'));
 
 document.addEventListener('click',async e=>{
-  // Copy handler - includes .copy-clickable, .asana-copy-btn, .copy-fiscal
   const cp=e.target.closest('.copy-clickable[data-copy], .asana-copy-btn[data-copy], .nfe-toggle[data-copy]');
   if(cp){e.preventDefault();e.stopPropagation();const t=cp.dataset.copy;if(!t)return;try{await copyToClipboard(t);trackCopied(cp);const customToast=cp.dataset.toast;toast(customToast||('Copiado: '+(t.length>40?t.slice(0,37)+'…':t)));}catch(err){alert('Erro: '+(err.message||err));}return;}
 
@@ -1118,6 +1160,11 @@ document.addEventListener('click',async e=>{
   const mbtn=e.target.closest('[data-mode]');
   if(mbtn){
     e.preventDefault();
+    if(pageView!=='normal'){
+      // Se está em pageView, sai dele primeiro
+      setPageView('normal');
+      return;
+    }
     const card=mbtn.closest('.nfe-card');
     if(!card)return;
     const chave=card.dataset.chave;
@@ -1151,10 +1198,8 @@ document.addEventListener('click',async e=>{
     const nCount=n.produtos.length;
     const plural=nCount>1?'s':'';
     const labelMap={codes:'só códigos',codesnames:'código + nome','names-only':'só nomes'};
-    try{
-      await copyToClipboard(text);
-      toast(`Copiado: ${nCount} produto${plural} (${labelMap[mode]||mode})`);
-    }catch(err){alert('Erro: '+(err.message||err));}
+    try{await copyToClipboard(text);toast(`Copiado: ${nCount} produto${plural} (${labelMap[mode]||mode})`);}
+    catch(err){alert('Erro: '+(err.message||err));}
     return;
   }
 
@@ -1190,6 +1235,9 @@ async function handleFiles(files){
       const t=await f.text();
       const n=parseNFe(t);
       if(nfes.some(x=>x.chave&&x.chave===n.chave)){dup++;continue;}
+      // Se está em pageView, nova NF entra no modo correspondente
+      if(pageView==='asana')n.mode='asana';
+      else if(pageView==='boletos')n.mode='boletos';
       nfes.push(n);loaded++;
     }catch(err){errs.push(`"${f.name}": ${err.message}`);}
   }
@@ -1205,11 +1253,14 @@ function buildTsvRows(){
   const anyEAN=nfes.some(n=>n.produtos.some(p=>p.cEAN&&!p.cEANSame));
   const anyMarca=nfes.some(n=>n.produtos.some(p=>p.marca)||!!n.marcaGlobal);
   const anyPed=nfes.some(n=>n.xPeds.length);
+  const anyANP=nfes.some(n=>n.produtos.some(p=>p.anp));
   const header=['NF','Série','Chave','Emissão','cStat','Emitente','CNPJ','IE','Regime','Endereço','CEP','Fone'];
   if(anyPed)header.push('Pedido');
-  header.push('Item','Código','Descrição','Origem','CST','CSOSN','NCM','CEST','Unidade','Qtd','Valor Unitário','Valor Total');
+  header.push('Item','Código','Descrição','Origem','CST','CSOSN','NCM','CEST','Unidade');
+  if(anyANP)header.push('ANP');
+  header.push('Qtd','Valor Unitário','Valor Total');
   if(anyMarca)header.push('Marca');
-  header.push('FCI','CFOP','Alíq ICMS','CST IPI','Alíq IPI','CST PIS','Alíq PIS','CST COFINS','Alíq COFINS');
+  header.push('FCI','CFOP','Alíq ICMS','BC ICMS','Vlr ICMS','CST IPI','Alíq IPI','Vlr IPI','CST PIS','Alíq PIS','Vlr PIS','CST COFINS','Alíq COFINS','Vlr COFINS');
   if(anyEAN)header.push('Código de Barras');
   header.push('Total Produtos','Acréscimos','Descontos','Total NF');
   const rows=[header];
@@ -1223,9 +1274,11 @@ function buildTsvRows(){
     n.produtos.forEach(p=>{
       const base=[n.numero,n.serie,n.chave,fmtDate(n.dataEmissao),cStat,e.nome,fmtCNPJ(e.cnpj),e.ie,CRT_LABELS[e.crt]||'',end,fmtCEP(e.cep),fmtFone(e.fone)];
       if(anyPed)base.push(p.xPed||'');
-      base.push(p._idx+'.',p.cProd,p.xProd,p.orig,p.cst,p.csosn,p.ncm,p.cest,p.uCom,fmtQty(p.qCom),fmtVal(p.vUnCom),fmtVal(p.vProd));
+      base.push(p._idx+'.',p.cProd,p.xProd,p.orig,p.cst,p.csosn,p.ncm,p.cest,p.uCom);
+      if(anyANP)base.push(p.anp||'');
+      base.push(fmtQty(p.qCom),fmtVal(p.vUnCom),fmtVal(p.vProd));
       if(anyMarca)base.push(p.marca||n.marcaGlobal||'');
-      base.push(p.fci,p.cfop,p.alqICMS,p.ipiCST,p.ipiAlq,p.pisCST,p.pisAlq,p.cofCST,p.cofAlq);
+      base.push(p.fci,p.cfop,p.alqICMS,p.vBC,p.vICMS,p.ipiCST,p.ipiAlq,p.ipiVal,p.pisCST,p.pisAlq,p.pisVal,p.cofCST,p.cofAlq,p.cofVal);
       if(anyEAN)base.push((p.cEAN&&!p.cEANSame)?p.cEAN:'');
       base.push(fmtVal(f.vProd),fmtVal(f.acrescimos),fmtVal(f.descontos),fmtVal(f.vNF));
       rows.push(base);
@@ -1238,26 +1291,15 @@ function copyTsv(){const tsv=buildTsvRows().map(r=>r.map(c=>tsvSafe(c)).join('\t
 function updateSeparatorLabel(){const btn=document.getElementById('separatorToggle');if(!btn)return;btn.textContent=getSep()==='comma'?'🔢 2540,00':'🔢 2540.00';}
 document.getElementById('separatorToggle').addEventListener('click',()=>{setPref(K.separator,getSep()==='comma'?'period':'comma');updateSeparatorLabel();renderAll();});
 
-function setAllModes(mode){
-  nfes.forEach(n=>n.mode=mode);
-  renderAll();
-}
-document.getElementById('globalBoletosBtn').addEventListener('click',()=>{
-  if(!nfes.length)return toast('Nenhuma NF-e carregada.');
-  const allBoletos=nfes.every(n=>n.mode==='boletos');
-  setAllModes(allBoletos?'normal':'boletos');
-  toast(allBoletos?'Modo Boletos removido de todas as NF-e.':`Modo Boletos aplicado em ${nfes.length} NF-e.`);
-});
-document.getElementById('globalAsanaBtn').addEventListener('click',()=>{
-  if(!nfes.length)return toast('Nenhuma NF-e carregada.');
-  const allAsana=nfes.every(n=>n.mode==='asana');
-  setAllModes(allAsana?'normal':'asana');
-  toast(allAsana?'Modo Asana removido de todas as NF-e.':`Modo Asana aplicado em ${nfes.length} NF-e.`);
-});
-
 document.getElementById('copyAllBtn').addEventListener('click',copyTsv);
 document.getElementById('unmarkAllGlobalBtn').addEventListener('click',()=>{if(!markedItems.size)return toast('Nada marcado.');const count=markedItems.size;if(!confirm(`Desmarcar todos (${count} marcados em todas as NF-e)?`))return;markedItems.clear();renderAll();toast(`Todos desmarcados (${count}).`);});
 document.getElementById('clearBtn').addEventListener('click',()=>{if(!nfes.length)return;if(!confirm('Limpar todas as NF-e?'))return;nfes=[];minimized.clear();markedItems.clear();lastCopied=null;renderAll();});
+
+// FAB
+const fabUpload=document.getElementById('fabUpload');
+const fabInput=document.getElementById('fabFileInput');
+fabUpload.addEventListener('click',(e)=>{if(e.target.tagName!=='INPUT')fabInput.click();});
+fabInput.addEventListener('change',e=>{const files=Array.from(e.target.files||[]);e.target.value='';if(files.length)handleFiles(files);});
 
 const zone=document.getElementById('uploadZone');
 const input=document.getElementById('fileInput');
@@ -1267,7 +1309,7 @@ zone.addEventListener('dragleave',()=>zone.classList.remove('dragover'));
 zone.addEventListener('drop',e=>{e.preventDefault();zone.classList.remove('dragover');const files=Array.from(e.dataTransfer.files||[]);if(files.length)handleFiles(files);});
 input.addEventListener('change',e=>{const files=Array.from(e.target.files||[]);input.value='';if(files.length)handleFiles(files);});
 
-initTheme();updateViewMode();initLegal();
+initTheme();updateViewMode();initLegal();updatePageNav();
 updateSeparatorLabel();
 document.getElementById('versionTag').textContent='v'+APP_VERSION;
 renderAll();
